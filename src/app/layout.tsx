@@ -2,16 +2,13 @@ import type { Metadata } from "next";
 import { IBM_Plex_Mono, Inter } from "next/font/google";
 
 import {
-  ClerkProvider,
   Show,
   SignInButton,
   SignUpButton,
   UserButton,
 } from "@clerk/nextjs";
-import { shadcn } from "@clerk/ui/themes";
 
-import { ConvexClientProvider } from "@/components/convex-client-provider";
-import { ThemeProvider } from "@/components/theme-provider";
+import { Providers } from "@/components/providers";
 
 import "./globals.css";
 
@@ -39,31 +36,22 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={`${inter.variable} ${plexMono.variable} antialiased`}>
-        <ClerkProvider appearance={{ theme: shadcn }}>
-          <ThemeProvider
-            attribute="class"
-            defaultTheme="dark"
-            enableSystem
-            disableTransitionOnChange
-          >
-            <ConvexClientProvider>
-              <header>
-                <Show when="signed-out">
-                  <SignInButton />
-                  <SignUpButton>
-                    <button className="bg-rose-500 text-white p-2 rounded">
-                      Sign Up
-                    </button>
-                  </SignUpButton>
-                </Show>
-                <Show when="signed-in">
-                  <UserButton />
-                </Show>
-              </header>
-              {children}
-            </ConvexClientProvider>
-          </ThemeProvider>
-        </ClerkProvider>
+        <Providers>
+          <header>
+            <Show when="signed-out">
+              <SignInButton />
+              <SignUpButton>
+                <button className="bg-rose-500 text-white p-2 rounded">
+                  Sign Up
+                </button>
+              </SignUpButton>
+            </Show>
+            <Show when="signed-in">
+              <UserButton />
+            </Show>
+          </header>
+          {children}
+        </Providers>
       </body>
     </html>
   );
