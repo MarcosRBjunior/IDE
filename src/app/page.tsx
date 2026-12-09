@@ -1,7 +1,8 @@
 "use client";
 
-import { useQuery } from "convex/react";
+import { useMutation, useQuery } from "convex/react";
 
+import { Button } from "@/components/ui/button";
 import { api } from "../../convex/_generated/api";
 
 export default function Home() {
@@ -10,9 +11,7 @@ export default function Home() {
 
   return (
     <div className="flex flex-col gap-2 p-4">
-      <Button onClick={() => createProject(
-        name: "New Project"
-      )}>
+      <Button onClick={() => createProject({ name: "New Project" })}>
         Add new
       </Button>
       {projects?.map((project) => (
